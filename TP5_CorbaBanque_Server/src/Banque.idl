@@ -1,0 +1,17 @@
+module corbaBanque {
+    struct Compte {
+        long code;
+        float solde;
+    };
+
+    typedef sequence<Compte> tabComptes;  // ← Alias créé ici
+
+    interface IBanqueRemote {
+        boolean creerCompte(in Compte cpte);
+        boolean verser(in float mt, in long code);
+        boolean retirer(in float mt, in long code);
+        Compte getCompte(in long code);
+        tabComptes getComptes();  // ← Utiliser l'alias tabComptes
+        double conversion(in float mt);
+    };
+};
